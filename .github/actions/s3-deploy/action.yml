@@ -15,5 +15,5 @@ inputs:
     default: "us-east-1"
 
 runs:
-  using: "node"
+  using: "node24"
   main: "index.js"
