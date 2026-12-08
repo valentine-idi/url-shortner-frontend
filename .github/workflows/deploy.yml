@@ -57,10 +57,18 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+      - name: install dependencies
+        working-directory: .github/actions/s3-deploy
+        run: npm ci
       - name: Download artifacts
         uses: actions/download-artifact@v7
         with:
           name: build-artifacts
           path: dist
       - name: Output deployment information
-        run: ls -la dist
+        run: ls dist
+      - name: Deploy to S3
+        uses: ./.github/actions/s3-deploy
+        with:
+          bucket-name: ${{ secrets.S3_BUCKET_NAME }}
+          source: dist

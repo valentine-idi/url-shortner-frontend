@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 .env
+
+./github/actions/s3-deploy/node_modules
