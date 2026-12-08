@@ -8,16 +8,20 @@ async function run() {
 
   core.notice("Starting S3 deployment...");
 
-  //   try {
-  //     await exec.exec(
-  //       "aws",
-  //       ["s3", "sync", source, `s3://${bucketName}/`],
-  //       "--region",
-  //       region,
-  //     );
-  //   } catch (error) {
-  //     core.setFailed(error.message);
-  //   }
+  try {
+    await exec.exec(
+      "aws",
+      ["s3", "sync", source, `s3://${bucketName}/`],
+      "--region",
+      region,
+    );
+
+    const websiteUrl = `http://${bucketName}.s3-website-${region}.amazonaws.com`;
+    core.notice(`Deployment completed successfully!`);
+    core.notice(`Website URL: ${websiteUrl}`);
+  } catch (error) {
+    core.setFailed(error.message);
+  }
 }
 
 run();
