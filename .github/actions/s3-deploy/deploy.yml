@@ -1,0 +1,19 @@
+name: Deploy to S3
+
+description: This action deploys the build artifacts to an S3 bucket.
+
+inputs:
+  bucket-name:
+    description: "The name of the S3 bucket to deploy to."
+    required: true
+  source:
+    description: "The local path to the build artifacts to deploy."
+    required: true
+  region:
+    description: "The AWS region where the S3 bucket is located."
+    required: false
+    default: "us-east-1"
+
+runs:
+  using: "node"
+  main: "index.js"
